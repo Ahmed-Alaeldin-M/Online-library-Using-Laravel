@@ -30,3 +30,5 @@ Route::resource(
 
 Route::get('/MyBooks',[BorrowedBooksController::class,'index']);
 Route::post('/MyBooks',[BorrowedBooksController::class,'store']);
+
+Route::get("/search",[App\Http\Controllers\BookController::class,'search']);

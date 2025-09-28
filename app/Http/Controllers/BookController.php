@@ -76,4 +76,18 @@ class BookController extends Controller
         $Book->delete();
         return redirect('Books');
     }
+    public function search(Request $request){
+        $search = $request->input('search');
+
+    $Books = Bk::query()
+        ->when($search, function ($query, $search) {
+            $query->where('title', 'LIKE', '%' . $search . '%');
+        })
+        ->paginate(10)
+        ->withQueryString();
+
+    return view('Books.index', [
+        "Books" => $Books
+    ]);
+    }
 }
